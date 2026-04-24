@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>趣味算术闯关 - Fun Arithmetic Challenges</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="webgl-canvas"></canvas>
+        
+        <div id="ui-overlay">
+            <div id="start-screen" class="screen active">
+                <h1 class="title">🎮 趣味算术闯关</h1>
+                <p class="subtitle">挑战你的数学能力，成为算术小达人！</p>
+                
+                <div class="difficulty-selector">
+                    <h3>选择难度</h3>
+                    <div class="difficulty-buttons">
+                        <button class="difficulty-btn selected" data-difficulty="preschool">
+                            <span class="emoji">🧒</span>
+                            <span class="name">幼儿</span>
+                            <span class="desc">基础加减法</span>
+                        </button>
+                        <button class="difficulty-btn" data-difficulty="elementary">
+                            <span class="emoji">👦</span>
+                            <span class="name">小学</span>
+                            <span class="desc">加减乘除混合</span>
+                        </button>
+                        <button class="difficulty-btn" data-difficulty="middle">
+                            <span class="emoji">🧑</span>
+                            <span class="name">初中</span>
+                            <span class="desc">复杂运算</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="menu-buttons">
+                    <button id="start-game-btn" class="primary-btn">🚀 开始游戏</button>
+                    <button id="stats-btn" class="secondary-btn">📊 统计数据</button>
+                    <button id="achievements-btn" class="secondary-btn">🏆 勋章墙</button>
+                    <button id="daily-tasks-btn" class="secondary-btn">📋 每日任务</button>
+                </div>
+            </div>
+            
+            <div id="game-screen" class="screen">
+                <div class="game-header">
+                    <div class="game-info">
+                        <span class="level">关卡: <span id="current-level">1</span></span>
+                        <span class="question-number">题目: <span id="current-question">1</span>/10</span>
+                        <span class="score">得分: <span id="current-score">0</span></span>
+                    </div>
+                    <div class="timer-container">
+                        <div class="timer-bar">
+                            <div id="timer-progress" class="timer-progress"></div>
+                        </div>
+                        <span id="timer-text" class="timer-text">20s</span>
+                    </div>
+                </div>
+                
+                <div id="question-area" class="question-area">
+                    <div id="question-display" class="question-display">
+                        <div id="question-text" class="question-text">12 + 8 = ?</div>
+                        <div id="question-type" class="question-type">加法运算</div>
+                    </div>
+                    
+                    <div id="answer-area" class="answer-area">
+                        <input type="text" id="answer-input" class="answer-input" placeholder="输入答案..." autocomplete="off">
+                        <button id="submit-btn" class="submit-btn">提交答案</button>
+                    </div>
+                    
+                    <div id="explanation-area" class="explanation-area hidden">
+                        <div class="explanation-title">答案解析</div>
+                        <div id="correct-answer" class="correct-answer"></div>
+                        <div id="explanation-text" class="explanation-text"></div>
+                        <button id="next-btn" class="next-btn">下一题</button>
+                    </div>
+                </div>
+                
+                <div class="game-footer">
+                    <button id="pause-btn" class="icon-btn">⏸️ 暂停</button>
+                </div>
+            </div>
+            
+            <div id="level-complete-screen" class="screen">
+                <div class="level-complete-content">
+                    <h2 class="level-title">🎉 关卡完成！</h2>
+                    <div class="level-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">得分</span>
+                            <span id="level-score" class="stat-value">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">正确率</span>
+                            <span id="level-accuracy" class="stat-value">0%</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">用时</span>
+                            <span id="level-time" class="stat-value">0s</span>
+                        </div>
+                    </div>
+                    
+                    <div id="unlocked-content" class="unlocked-content hidden">
+                        <h3>🎁 解锁内容</h3>
+                        <div id="unlocked-items"></div>
+                    </div>
+                    
+                    <div class="level-buttons">
+                        <button id="next-level-btn" class="primary-btn">下一关</button>
+                        <button id="restart-level-btn" class="secondary-btn">重新挑战</button>
+                        <button id="back-to-menu-btn" class="secondary-btn">返回菜单</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="stats-screen" class="screen">
+                <div class="stats-content">
+                    <h2 class="stats-title">📊 统计数据</h2>
+                    
+                    <div class="stats-cards">
+                        <div class="stats-card">
+                            <div class="card-icon">📝</div>
+                            <div class="card-content">
+                                <div class="card-value" id="total-questions">0</div>
+                                <div class="card-label">总答题数</div>
+                            </div>
+                        </div>
+                        <div class="stats-card">
+                            <div class="card-icon">✅</div>
+                            <div class="card-content">
+                                <div class="card-value" id="correct-answers">0</div>
+                                <div class="card-label">答对题数</div>
+                            </div>
+                        </div>
+                        <div class="stats-card">
+                            <div class="card-icon">🎯</div>
+                            <div class="card-content">
+                                <div class="card-value" id="total-accuracy">0%</div>
+                                <div class="card-label">总正确率</div>
+                            </div>
+                        </div>
+                        <div class="stats-card">
+                            <div class="card-icon">🔥</div>
+                            <div class="card-content">
+                                <div class="card-value" id="max-streak">0</div>
+                                <div class="card-label">最长连胜</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="history-section">
+                        <h3>📜 答题历史</h3>
+                        <div id="history-list" class="history-list"></div>
+                    </div>
+                    
+                    <button id="stats-back-btn" class="primary-btn">返回菜单</button>
+                </div>
+            </div>
+            
+            <div id="achievements-screen" class="screen">
+                <div class="achievements-content">
+                    <h2 class="achievements-title">🏆 勋章墙</h2>
+                    <div id="achievements-grid" class="achievements-grid"></div>
+                    <button id="achievements-back-btn" class="primary-btn">返回菜单</button>
+                </div>
+            </div>
+            
+            <div id="daily-tasks-screen" class="screen">
+                <div class="daily-tasks-content">
+                    <h2 class="daily-tasks-title">📋 每日任务</h2>
+                    <div class="task-info">
+                        <span class="task-date" id="task-date"></span>
+                        <div class="task-progress">
+                            <span>今日进度：</span>
+                            <span id="task-progress-text">0/3</span>
+                        </div>
+                    </div>
+                    <div id="tasks-list" class="tasks-list"></div>
+                    <button id="daily-tasks-back-btn" class="primary-btn">返回菜单</button>
+                </div>
+            </div>
+            
+            <div id="pause-screen" class="screen overlay-screen">
+                <div class="pause-content">
+                    <h2 class="pause-title">⏸️ 游戏暂停</h2>
+                    <div class="pause-buttons">
+                        <button id="resume-btn" class="primary-btn">继续游戏</button>
+                        <button id="quit-game-btn" class="secondary-btn">退出游戏</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="js/utils/helpers.js"></script>
+    <script src="js/data/Storage.js"></script>
+    <script src="js/data/Achievements.js"></script>
+    <script src="js/data/DailyTasks.js"></script>
+    <script src="js/game/QuestionGenerator.js"></script>
+    <script src="js/game/LevelSystem.js"></script>
+    <script src="js/game/Game.js"></script>
+    <script src="js/3d/Scene.js"></script>
+    <script src="js/3d/Effects.js"></script>
+    <script src="js/game/UI.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
