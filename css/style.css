@@ -11,6 +11,10 @@ body {
     overflow: hidden;
 }
 
+html {
+    height: 100%;
+}
+
 #game-container {
     position: relative;
     width: 100vw;
@@ -49,12 +53,16 @@ body {
     pointer-events: auto;
     background: rgba(0, 0, 0, 0.3);
     backdrop-filter: blur(5px);
+    overflow-y: auto;
+    padding: 1rem;
 }
 
 .screen.active {
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: flex-start;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
 }
 
 .overlay-screen {
@@ -97,48 +105,52 @@ body {
 
 .difficulty-buttons {
     display: flex;
-    gap: 1.5rem;
+    gap: 1rem;
     justify-content: center;
     flex-wrap: wrap;
+    max-width: 600px;
+    margin: 0 auto;
 }
 
 .difficulty-btn {
     background: linear-gradient(145deg, #2a2a4a, #1a1a3a);
     border: 2px solid #3a3a5a;
-    border-radius: 16px;
-    padding: 1.5rem 2rem;
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
     cursor: pointer;
     transition: all 0.3s ease;
-    min-width: 140px;
+    min-width: 110px;
+    flex: 1;
+    max-width: 180px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.35rem;
 }
 
 .difficulty-btn:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
 }
 
 .difficulty-btn.selected {
     border-color: #ffd700;
-    box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
     background: linear-gradient(145deg, #3a3a5a, #2a2a4a);
 }
 
 .difficulty-btn .emoji {
-    font-size: 2.5rem;
+    font-size: 2rem;
 }
 
 .difficulty-btn .name {
-    font-size: 1.2rem;
+    font-size: 1rem;
     font-weight: bold;
     color: #fff;
 }
 
 .difficulty-btn .desc {
-    font-size: 0.9rem;
+    font-size: 0.8rem;
     color: #aaa;
 }
 
@@ -640,7 +652,7 @@ body {
     font-weight: bold;
 }
 
--task-progress-text {
+.task-progress-text {
     color: #aaa;
     font-size: 0.9rem;
 }
