@@ -44,8 +44,29 @@ const DailyTasks = {
 
     getTodayTasks: function() {
         const dailyData = Storage.getDailyTasks();
-        const shuffled = Helpers.shuffleArray([...this.taskDefinitions]);
-        const selectedTasks = shuffled.slice(0, 3);
+        
+        let selectedTaskIds = dailyData.selectedTasks;
+        
+        if (!selectedTaskIds || selectedTaskIds.length !== 3) {
+            const shuffled = Helpers.shuffleArray([...this.taskDefinitions]);
+            selectedTaskIds = shuffled.slice(0, 3).map(t => t.id);
+            
+            const data = Storage.getData();
+            data.dailyTasks.selectedTasks = selectedTaskIds;
+            Storage.saveData(data);
+        }
+        
+        const selectedTasks = selectedTaskIds.map(id => 
+            this.taskDefinitions.find(t => t.id === id)
+        ).filter(Boolean);
+        
+        if (selectedTasks.length < 3) {
+            const shuffled = Helpers.shuffleArray([...this.taskDefinitions]);
+            const additionalTasks = shuffled.filter(t => !selectedTaskIds.includes(t.id));
+            while (selectedTasks.length < 3 && additionalTasks.length > 0) {
+                selectedTasks.push(additionalTasks.shift());
+            }
+        }
         
         return selectedTasks.map(task => {
             const progress = dailyData.progress[task.progressKey] || 0;

@@ -16,7 +16,8 @@ const Storage = {
         dailyTasks: {
             lastDate: null,
             completed: [],
-            progress: {}
+            progress: {},
+            selectedTasks: []
         },
         highScores: {
             preschool: 0,
@@ -168,7 +169,8 @@ const Storage = {
             data.dailyTasks = {
                 lastDate: today,
                 completed: [],
-                progress: {}
+                progress: {},
+                selectedTasks: []
             };
             this.saveData(data);
         }
