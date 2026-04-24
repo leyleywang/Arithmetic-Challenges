@@ -4,15 +4,39 @@
     box-sizing: border-box;
 }
 
+html {
+    height: 100%;
+}
+
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
     min-height: 100vh;
-    overflow: hidden;
+    margin: 0;
 }
 
-html {
-    height: 100%;
+::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(145deg, #ffd700, #ffb800);
+    border-radius: 6px;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(145deg, #ffb800, #ffd700);
+}
+
+::-webkit-scrollbar-corner {
+    background: rgba(255, 255, 255, 0.1);
 }
 
 #game-container {
@@ -679,13 +703,29 @@ html {
     }
     
     .difficulty-buttons {
-        flex-direction: column;
-        align-items: center;
+        flex-direction: row;
+        justify-content: center;
+        align-items: stretch;
+        gap: 0.75rem;
     }
     
     .difficulty-btn {
-        width: 100%;
-        max-width: 280px;
+        flex: 1;
+        min-width: 90px;
+        max-width: 150px;
+        padding: 0.75rem 1rem;
+    }
+    
+    .difficulty-btn .emoji {
+        font-size: 1.5rem;
+    }
+    
+    .difficulty-btn .name {
+        font-size: 0.9rem;
+    }
+    
+    .difficulty-btn .desc {
+        font-size: 0.7rem;
     }
     
     .question-text {
@@ -707,22 +747,36 @@ html {
     }
     
     .level-stats {
-        flex-direction: column;
-        align-items: center;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+    }
+    
+    .stat-item {
+        min-width: 100px;
+        padding: 1rem 1.5rem;
     }
     
     .level-buttons, .pause-buttons {
-        flex-direction: column;
-        align-items: center;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.75rem;
     }
     
     .primary-btn, .secondary-btn {
-        width: 100%;
-        max-width: 280px;
+        flex: 1;
+        min-width: 120px;
+        max-width: 200px;
+        padding: 0.875rem 1.5rem;
+        font-size: 1rem;
     }
     
     .game-info {
-        flex-direction: column;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
         gap: 0.5rem;
     }
     
